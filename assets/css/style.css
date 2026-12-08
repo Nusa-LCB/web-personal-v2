@@ -1,10 +1,16 @@
 :root {
-  --primary: #101d36;
-  --secondary: #172b4d;
-  --accent: #d4a94f;
-  --light: #f5f7fb;
-  --white: #fff;
-  --text: #64748b;
+  --primary: #4a3428;
+  --secondary: #6b5442;
+  --accent: #b98350;
+  --accent-dark: #a8723f;
+  --bg: #f5e9d3;
+  --light: #efdfc2;
+  --card: #fffbf3;
+  --sand: #ead9bd;
+  --footer: #e3d1b3;
+  --line: #e6d6bd;
+  --text: #8a7561;
+  --text-soft: #7a6652;
 }
 * {
   margin: 0;
@@ -12,10 +18,13 @@
   box-sizing: border-box;
   scroll-behavior: smooth;
 }
+html,
+body {
+  background: var(--bg);
+}
 body {
   font-family: Inter, sans-serif;
   color: var(--primary);
-  background: var(--white);
 }
 .container {
   width: 90%;
@@ -30,11 +39,11 @@ a {
   height: 80px;
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--card);
   position: sticky;
   top: 0;
   z-index: 999;
-  box-shadow: 0 3px 20px #0000000a;
+  box-shadow: 0 3px 20px #4a342810;
 }
 .nav-content {
   display: flex;
@@ -56,19 +65,24 @@ nav {
 nav a {
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: var(--secondary);
   transition: 0.3s;
 }
-nav a:hover {
+nav a:hover,
+nav a.active {
   color: var(--accent);
 }
 .nav-button {
   background: var(--primary);
-  color: #fff;
+  color: #fff8ec;
   padding: 13px 22px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
+  transition: 0.3s;
+}
+.nav-button:hover {
+  background: var(--secondary);
 }
 .menu-toggle {
   display: none;
@@ -79,8 +93,8 @@ nav a:hover {
   cursor: pointer;
 }
 .hero {
-  background: var(--primary);
-  color: #fff;
+  background: linear-gradient(135deg, #f8eddb 0%, #f1e3cc 100%);
+  color: var(--primary);
   min-height: 650px;
   display: flex;
   align-items: center;
@@ -96,7 +110,7 @@ nav a:hover {
 .welcome,
 .section-heading span,
 .contact-box span {
-  color: var(--accent);
+  color: var(--accent-dark);
   font-size: 12px;
   letter-spacing: 3px;
   font-weight: 700;
@@ -106,16 +120,18 @@ nav a:hover {
   line-height: 1.15;
   margin: 22px 0;
   letter-spacing: -2px;
+  color: var(--primary);
 }
 .hero h1 span {
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 .hero h2 {
   font-size: 20px;
   margin-bottom: 20px;
+  color: var(--primary);
 }
 .hero-text p {
-  color: #c1ccdc;
+  color: var(--text-soft);
   line-height: 1.9;
   font-size: 14px;
   max-width: 550px;
@@ -138,20 +154,20 @@ nav a:hover {
   transition: 0.3s;
 }
 .btn-primary {
-  background: var(--accent);
-  color: var(--primary);
+  background: var(--primary);
+  color: #fff8ec;
 }
 .btn-primary:hover {
-  background: #e6bd70;
+  background: var(--secondary);
   transform: translateY(-3px);
 }
 .btn-outline {
-  border: 1px solid #8290a5;
-  color: #fff;
+  border: 1px solid #b9a58b;
+  color: var(--primary);
 }
 .btn-outline:hover {
-  background: #fff;
-  color: var(--primary);
+  background: var(--primary);
+  color: #fff8ec;
 }
 .social-links {
   display: flex;
@@ -161,7 +177,8 @@ nav a:hover {
 .social-links a {
   width: 38px;
   height: 38px;
-  border: 1px solid #40506a;
+  border: 1px solid #cdb89d;
+  color: var(--primary);
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -169,7 +186,8 @@ nav a:hover {
 }
 .social-links a:hover {
   background: var(--accent);
-  color: var(--primary);
+  border-color: var(--accent);
+  color: #fff;
 }
 .hero-image {
   position: relative;
@@ -183,7 +201,7 @@ nav a:hover {
   height: 420px;
   background: var(--accent);
   border-radius: 180px 180px 20px 20px;
-  opacity: 0.18;
+  opacity: 0.25;
 }
 .hero-image img {
   position: relative;
@@ -191,7 +209,7 @@ nav a:hover {
   height: 420px;
   object-fit: cover;
   border-radius: 180px 180px 20px 20px;
-  border: 6px solid #ffffff1f;
+  border: 6px solid #ffffffaa;
 }
 .photo-placeholder {
   display: none;
@@ -199,12 +217,12 @@ nav a:hover {
   width: 350px;
   height: 420px;
   border-radius: 180px 180px 20px 20px;
-  background: #203451;
-  border: 6px solid #ffffff1f;
+  background: #e6d3b5;
+  border: 6px solid #ffffffaa;
   place-items: center;
   align-content: center;
   gap: 12px;
-  color: #c1ccdc;
+  color: var(--text-soft);
 }
 .photo-placeholder i {
   font-size: 65px;
@@ -214,14 +232,14 @@ nav a:hover {
   position: absolute;
   bottom: 35px;
   left: -20px;
-  background: #fff;
+  background: var(--card);
   color: var(--primary);
   padding: 17px;
   border-radius: 9px;
   display: flex;
   align-items: center;
   gap: 13px;
-  box-shadow: 0 10px 30px #0003;
+  box-shadow: 0 10px 30px #4a342818;
 }
 .floating-card i {
   font-size: 25px;
@@ -251,7 +269,7 @@ nav a:hover {
   margin: 15px 0;
 }
 .section-heading h2 strong {
-  color: var(--accent);
+  color: var(--accent-dark);
 }
 .section-heading p {
   font-size: 13px;
@@ -287,8 +305,10 @@ nav a:hover {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 18px 12px;
-  border-bottom: 1px solid #e8edf4;
+  padding: 18px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
 }
 .detail-item i {
   color: var(--accent);
@@ -320,15 +340,15 @@ nav a:hover {
 .skill-card,
 .research-card {
   padding: 32px 25px;
-  background: #fff;
+  background: var(--card);
   border-radius: 9px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--line);
   transition: 0.3s;
 }
 .skill-card:hover,
 .research-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 15px 35px #101d3614;
+  box-shadow: 0 15px 35px #4a342814;
 }
 .skill-card i {
   color: var(--accent);
@@ -348,7 +368,7 @@ nav a:hover {
 .timeline {
   max-width: 800px;
   margin: auto;
-  border-left: 2px solid #e8edf4;
+  border-left: 2px solid #dcc9a8;
   padding-left: 35px;
 }
 .timeline-item {
@@ -366,7 +386,7 @@ nav a:hover {
   top: 4px;
 }
 .timeline-date {
-  color: var(--accent);
+  color: var(--accent-dark);
   font-weight: 700;
   font-size: 12px;
 }
@@ -392,7 +412,7 @@ nav a:hover {
   height: 55px;
   display: grid;
   place-items: center;
-  background: #fff7e8;
+  background: #f6e8d0;
   color: var(--accent);
   border-radius: 9px;
   font-size: 24px;
@@ -401,7 +421,7 @@ nav a:hover {
 .research-card span {
   font-size: 10px;
   letter-spacing: 1.5px;
-  color: var(--accent);
+  color: var(--accent-dark);
   font-weight: 700;
 }
 .research-card h3 {
@@ -418,11 +438,11 @@ nav a:hover {
   font-weight: 700;
 }
 .contact-box {
-  background: var(--primary);
+  background: var(--sand);
   padding: 75px 30px;
   text-align: center;
   border-radius: 12px;
-  color: #fff;
+  color: var(--primary);
 }
 .contact-box h2 {
   font-size: 36px;
@@ -433,11 +453,11 @@ nav a:hover {
   margin: 0 auto 30px;
   font-size: 13px;
   line-height: 1.9;
-  color: #c1ccdc;
+  color: var(--text-soft);
 }
 footer {
-  background: #0a1427;
-  color: #fff;
+  background: var(--footer);
+  color: var(--primary);
   padding: 30px 0;
 }
 .footer-content {
@@ -447,7 +467,7 @@ footer {
   gap: 20px;
 }
 .footer-content p {
-  color: #9aa8ba;
+  color: var(--text-soft);
   font-size: 11px;
 }
 .footer-social {
@@ -455,7 +475,32 @@ footer {
   gap: 17px;
 }
 .footer-social a:hover {
-  color: var(--accent);
+  color: var(--accent-dark);
+}
+.project-tech {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 @media (max-width: 900px) {
   nav {
@@ -485,10 +530,10 @@ footer {
     top: 70px;
     left: 0;
     width: 100%;
-    background: #fff;
+    background: var(--card);
     flex-direction: column;
     padding: 25px 5%;
-    box-shadow: 0 10px 20px #00000014;
+    box-shadow: 0 10px 20px #4a342814;
   }
   nav.active {
     display: flex;
@@ -554,32 +599,4 @@ footer {
   .contact-box h2 {
     font-size: 28px;
   }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Label teknologi di kartu proyek */
-.project-tech {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  opacity: 0.8;
 }
